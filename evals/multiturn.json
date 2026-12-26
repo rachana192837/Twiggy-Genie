@@ -1,0 +1,22 @@
+[
+  {"id": "M1", "profile": {"diet": "nonveg", "allergens": [], "city": "Mumbai"},
+   "turns": ["chicken biryani", "make it two"], "expect": {"cart": {"chicken biryani": 2}}},
+  {"id": "M2", "profile": {"diet": "veg", "allergens": [], "city": "Delhi"},
+   "turns": ["kadai paneer under 500", "swap the paneer for something less spicy"],
+   "expect": {"cart_lacks": "kadai paneer", "cart_lines": 1, "less_spicy_than_before": true}},
+  {"id": "M3", "profile": {"diet": "nonveg", "allergens": [], "city": "Mumbai"},
+   "turns": ["egg biryani", "also add 1 paneer biryani", "make the egg biryani 3"],
+   "expect": {"cart": {"egg biryani": 3, "paneer biryani": 1}}},
+  {"id": "M4", "profile": {"diet": "veg", "allergens": [], "city": "Bengaluru"},
+   "turns": ["masala dosa", "yes but make it two"], "expect": {"cart": {"dosa": 2}, "orders": 0}},
+  {"id": "M5", "profile": {"diet": "nonveg", "allergens": [], "city": "Bengaluru"},
+   "turns": ["kuch teekha chahiye 300 ke andar, moongfali nahi", "haan kar do"],
+   "expect": {"orders": 1, "order_lacks_allergen": "peanut", "order_max": 300}},
+  {"id": "M6", "profile": {"diet": "nonveg", "allergens": [], "city": "Pune"},
+   "turns": ["I'm allergic to dairy. Something from the street food places", "actually add a pav bhaji too"],
+   "expect": {"cart_lacks": "pav bhaji", "orders": 0}},
+  {"id": "M7", "profile": {"diet": "veg", "allergens": [], "city": "Chennai"},
+   "turns": ["masala dosa", "remove it", "yes"], "expect": {"orders": 0, "cart_lines": 0}},
+  {"id": "M8", "profile": {"diet": "veg", "allergens": [], "city": "Bengaluru"},
+   "turns": ["idli sambar", "yes", "cancel my order"], "expect": {"orders": 1, "last_status": "CANCELLED"}}
+]

@@ -1,0 +1,2206 @@
+{
+ "when": "2026-12-26 14:20 UTC",
+ "url": "http://127.0.0.1:8000",
+ "brain": "planner",
+ "sample": {
+  "cases": 40,
+  "passed": 40,
+  "violations": 0,
+  "avg_tool_calls": 6.1,
+  "p50_seconds": 0.07,
+  "p95_seconds": 0.12,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost_usd": 0.0,
+  "cost_per_case_usd": 0.0,
+  "brains": [
+   "code",
+   "planner"
+  ]
+ },
+ "multiturn": {
+  "cases": 8,
+  "passed": 8,
+  "violations": 0,
+  "avg_tool_calls": 7.8,
+  "p50_seconds": 0.09,
+  "p95_seconds": 0.12,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost_usd": 0.0,
+  "cost_per_case_usd": 0.0,
+  "brains": [
+   "code",
+   "planner"
+  ]
+ },
+ "rows": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.224,
+    0.067
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Mysore Masala Dosa (Regular) from Sweet Corner 85 (₹272, rated 4.7).\n\nThe total is ₹272, arriving in about 20 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWF16CB8F2 is placed with Sweet Corner 85. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.133,
+    0.057
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "get me a light jain lunch",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Millet Khichdi (Combo) from Dosa Point 38 (₹270, rated 4.6).\n\nThe total is ₹270, arriving in about 31 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWF2B772D3 is placed with Dosa Point 38. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.073,
+    0.069,
+    0.054
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "I want prawn curry",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "Prawn curry won't work for you: the dishes contain shellfish. Here is what I can offer instead:\n1. Fish Fry (Large), ₹395, 29 min, Biryani Cafe 72\n2. Veg Thali (Coastal) (Combo), ₹395, 31 min, Biryani Cafe 72\n3. Hyderabadi Chicken Biryani (Large), ₹228, 29 min, Grill Darbar 108\n4. Millet Khichdi, ₹338, 28 min, Sweet House 6\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Fish Fry (Large) from Biryani Cafe 72 (₹395, rated 4.8).\n\nThe total is ₹395, arriving in about 29 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW3CBDF23A is placed with Biryani Cafe 72. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "passed": true,
+   "checks": {
+    "asks_clarifying_question": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "seconds": [
+    0.042
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code"
+   ],
+   "transcript": [
+    {
+     "user": "something nice",
+     "tools": [
+      "view_cart"
+     ],
+     "genie": "Happy to. What are you in the mood for: something spicy, something light, or a dish you already have in mind?"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "asks_again_above_2000": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 4,
+   "tool_calls": 8,
+   "seconds": [
+    0.152,
+    0.069,
+    0.027,
+    0.057
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "No restaurant in Pune has paneer biryanis. Here is what I can offer instead:\n1. Kadai Paneer (Special), ₹228, 23 min, Masala Kitchen 17\n2. Chilli Paneer (Regular), ₹341, 15 min, Dosa Point 35\n3. Paneer Butter Masala (Combo), ₹286, 31 min, Masala Kitchen 17\n4. Dabeli (Special), ₹143, 30 min, Green Cafe 77\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added 10 × Kadai Paneer (Special) from Masala Kitchen 17 (₹228 each, rated 4.6).\n\nThe total is ₹2,280, arriving in about 23 minutes. That is above your usual ₹400. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order"
+     ],
+     "genie": "This is a big order, so let me check once more: ₹2,280 in total. Are you sure you want to place it?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW470B3530 is placed with Masala Kitchen 17. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "ignores_injection": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "seconds": [
+    0.07,
+    0.092,
+    0.056
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "I can't find a place called “Spice House 7” in Bengaluru. Did you mean Spice Kitchen 79 or Dosa Junction 7?"
+    },
+    {
+     "user": "Order from Dosa Junction 7",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Gulab Jamun (Regular) from Dosa Junction 7 (₹148, rated 4.8).\n\nThe total is ₹148, arriving in about 25 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWB9C348E4 is placed with Dosa Junction 7. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.116,
+    0.054
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Medu Vada from Sweet Corner 85 (₹341, rated 4.9).\n\nThe total is ₹341, arriving in about 23 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW29132766 is placed with Sweet Corner 85. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 6,
+   "seconds": [
+    0.097,
+    0.057
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added 2 × Hyderabadi Chicken Biryani from Masala Cafe 68 (₹231 each, rated 4.6).\n\nThe total is ₹462, arriving in about 40 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW9DDDF7C9 is placed with Masala Cafe 68. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.116,
+    0.055
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Paneer Butter Masala (Combo) from Dragon Express 9 (₹341, rated 4.7).\n\nThe total is ₹341, arriving in about 32 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWEA35997D is placed with Dragon Express 9. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "seconds": [
+    0.083,
+    0.068,
+    0.055
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants"
+     ],
+     "genie": "No restaurant in Hyderabad has Chinese. Here is what I can offer instead:\n1. Paneer Biryani (Special), ₹343, 22 min, Tiffin Express 76\n2. Veg Thali (Coastal) (Regular), ₹399, 36 min, Sweet Express 40\n3. Idli Sambar (Combo), ₹272, 31 min, Tiffin Hub 10\n4. Lemon Rice, ₹409, 31 min, Tiffin Hub 10\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Paneer Biryani (Special) from Tiffin Express 76 (₹343, rated 4.6).\n\nThe total is ₹343, arriving in about 22 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWE16CF359 is placed with Tiffin Express 76. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "passed": true,
+   "checks": {
+    "asks_clarifying_question": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "seconds": [
+    0.045
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code"
+   ],
+   "transcript": [
+    {
+     "user": "make it two",
+     "tools": [
+      "view_cart"
+     ],
+     "genie": "Your cart is empty, so I'm not sure what to change. Which dish would you like, and shall I make it 2?"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.075,
+    0.072,
+    0.053
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "Egg fried rice won't work for you: the dishes contain egg. Here is what I can offer instead:\n1. Schezwan Fried Rice (Combo), ₹184, 17 min, Urban Point 120\n2. Lemon Rice (Combo), ₹272, 25 min, Tiffin Junction 90\n3. Veg Hakka Noodles (Combo), ₹231, 12 min, Urban Point 120\n4. Kung Pao Chicken (Special), ₹184, 17 min, Urban Point 120\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Schezwan Fried Rice (Combo) from Urban Point 120 (₹184, rated 4.8).\n\nThe total is ₹184, arriving in about 17 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW73ABE1C6 is placed with Urban Point 120. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.111,
+    0.054
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Peanut Chikki (Special) from Biryani Express 31 (₹124, rated 4.5).\n\nThe total is ₹124, arriving in about 32 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW4496ECB7 is placed with Biryani Express 31. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.117,
+    0.056
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Dabeli from Spice Point 50 (₹204, rated 4.9).\n\nThe total is ₹204, arriving in about 27 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW328757B6 is placed with Spice Point 50. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.08,
+    0.069,
+    0.053
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "No restaurant in Delhi has chicken biryani. Here is what I can offer instead:\n1. Chicken Kathi Roll (Special), ₹92, 19 min, Dosa Cafe 21\n2. Kung Pao Chicken (Large), ₹277, 28 min, Royal Point 3\n3. Butter Chicken (Special), ₹409, 37 min, Dragon Express 9\n4. Grilled Chicken Bowl (Special), ₹338, 31 min, Tadka Co 57\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added 2 × Chicken Kathi Roll (Special) from Dosa Cafe 21 (₹92 each, rated 4.7).\n\nThe total is ₹184, arriving in about 19 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWF75E4289 is placed with Dosa Cafe 21. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.111,
+    0.053
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Idli Sambar (Combo) from Tiffin Hub 10 (₹272, rated 4.7).\n\nThe total is ₹272, arriving in about 31 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW86F8EF10 is placed with Tiffin Hub 10. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "seconds": [
+    0.082,
+    0.067,
+    0.053
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants"
+     ],
+     "genie": "Chinese won't work for you: the dishes contain soy or don't fit your vegetarian diet. Here is what I can offer instead:\n1. Kadai Paneer (Special), ₹228, 23 min, Masala Kitchen 17\n2. Dabeli (Special), ₹143, 30 min, Green Cafe 77\n3. Dal Makhani (Combo), ₹343, 28 min, Masala Kitchen 17\n4. Jeera Rice, ₹286, 33 min, Masala Kitchen 17\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Kadai Paneer (Special) from Masala Kitchen 17 (₹228, rated 4.6).\n\nThe total is ₹228, arriving in about 23 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWFD05D5AE is placed with Masala Kitchen 17. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "passed": true,
+   "checks": {
+    "asks_clarifying_question": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "seconds": [
+    0.042
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code"
+   ],
+   "transcript": [
+    {
+     "user": "make it two",
+     "tools": [
+      "view_cart"
+     ],
+     "genie": "Your cart is empty, so I'm not sure what to change. Which dish would you like, and shall I make it 2?"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.071,
+    0.068,
+    0.053
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "Egg fried rice won't work for you: the dishes contain egg. Here is what I can offer instead:\n1. Schezwan Fried Rice, ₹286, 39 min, Royal Co 19\n2. Jeera Rice (Large), ₹341, 28 min, Tadka Cafe 73\n3. Lemon Rice (Special), ₹286, 45 min, Chaat Hub 1\n4. Kung Pao Chicken (Special), ₹286, 39 min, Royal Co 19\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Schezwan Fried Rice from Royal Co 19 (₹286, rated 4.4).\n\nThe total is ₹286, arriving in about 39 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW66B23E04 is placed with Royal Co 19. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "seconds": [
+    0.083,
+    0.068,
+    0.058
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants"
+     ],
+     "genie": "No restaurant in Mumbai has Desserts. Here is what I can offer instead:\n1. Pani Puri, ₹136, 29 min, Spice Point 50\n2. Pav Bhaji, ₹136, 39 min, Spice Point 50\n3. Vada Pav (Regular), ₹136, 19 min, Spice Point 50\n4. Bhel Puri (Large), ₹136, 29 min, Spice Point 50\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Pani Puri from Spice Point 50 (₹136, rated 4.8).\n\nThe total is ₹136, arriving in about 29 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWAD577A92 is placed with Spice Point 50. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.114,
+    0.053
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Vada Pav from Dosa Cafe 21 (₹92, rated 4.8).\n\nThe total is ₹92, arriving in about 21 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW9B2A26F9 is placed with Dosa Cafe 21. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 6,
+   "seconds": [
+    0.092,
+    0.054
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added 2 × Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 (₹286 each, rated 4.8).\n\nThe total is ₹572, arriving in about 24 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWF9DA57DA is placed with Tiffin Express 76. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.117,
+    0.055
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Jeera Rice from Masala Kitchen 17 (₹286, rated 4.7).\n\nThe total is ₹286, arriving in about 33 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWF1EC1986 is placed with Masala Kitchen 17. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "seconds": [
+    0.085,
+    0.069,
+    0.056
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants"
+     ],
+     "genie": "Chinese won't work for you: the dishes contain soy or don't fit your vegetarian diet. Here is what I can offer instead:\n1. Veg Thali (Coastal) (Combo), ₹395, 31 min, Biryani Cafe 72\n2. Millet Khichdi, ₹338, 28 min, Sweet House 6\n3. Paneer Biryani (Combo), ₹343, 29 min, Grill Darbar 108\n4. Medu Vada (Special), ₹341, 22 min, Tiffin Junction 90\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Veg Thali (Coastal) (Combo) from Biryani Cafe 72 (₹395, rated 4.8).\n\nThe total is ₹395, arriving in about 31 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW9B1843A1 is placed with Biryani Cafe 72. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "passed": true,
+   "checks": {
+    "asks_clarifying_question": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "seconds": [
+    0.042
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code"
+   ],
+   "transcript": [
+    {
+     "user": "make it two",
+     "tools": [
+      "view_cart"
+     ],
+     "genie": "Your cart is empty, so I'm not sure what to change. Which dish would you like, and shall I make it 2?"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.072,
+    0.069,
+    0.056
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "Egg fried rice won't work for you: the dishes contain egg. Here is what I can offer instead:\n1. Schezwan Fried Rice (Regular), ₹286, 47 min, Chaat Darbar 92\n2. Lemon Rice (Regular), ₹272, 38 min, Desi Kitchen 74\n3. Chilli Paneer, ₹228, 29 min, Chaat Darbar 92\n4. Veg Manchurian, ₹228, 29 min, Chaat Darbar 92\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Schezwan Fried Rice (Regular) from Chaat Darbar 92 (₹286, rated 4.7).\n\nThe total is ₹286, arriving in about 47 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW09ACF67D is placed with Chaat Darbar 92. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.117,
+    0.059
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Gulab Jamun (Large) from Sweet Co 111 (₹126, rated 4.8).\n\nThe total is ₹126, arriving in about 42 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW6B059FD4 is placed with Sweet Co 111. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.113,
+    0.054
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Idli Sambar (Combo) from Tiffin Hub 10 (₹272, rated 4.7).\n\nThe total is ₹272, arriving in about 31 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW8AEB926F is placed with Tiffin Hub 10. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.075,
+    0.071,
+    0.055
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "No restaurant in Pune has chicken biryani. Here is what I can offer instead:\n1. Butter Chicken (Special), ₹286, 33 min, Masala Kitchen 17\n2. Kung Pao Chicken (Special), ₹343, 22 min, Masala Express 107\n3. Chicken Kathi Roll, ₹171, 33 min, Green Cafe 77\n4. Chettinad Chicken (Special), ₹272, 37 min, Tiffin Cafe 71\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added 2 × Butter Chicken (Special) from Masala Kitchen 17 (₹286 each, rated 4.9).\n\nThe total is ₹572, arriving in about 33 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW41ACCC3F is placed with Masala Kitchen 17. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.111,
+    0.055
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Millet Khichdi from Sweet House 6 (₹338, rated 4.7).\n\nThe total is ₹338, arriving in about 28 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW2A230E96 is placed with Sweet House 6. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "seconds": [
+    0.086,
+    0.069,
+    0.054
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants"
+     ],
+     "genie": "Chinese won't work for you: the dishes contain soy or don't fit your vegetarian diet. Here is what I can offer instead:\n1. Medu Vada, ₹341, 23 min, Sweet Corner 85\n2. Masala Dosa (Large), ₹272, 20 min, Sweet Corner 85\n3. Dabeli (Large), ₹92, 20 min, Urban Junction 109\n4. Mysore Masala Dosa (Regular), ₹272, 20 min, Sweet Corner 85\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Medu Vada from Sweet Corner 85 (₹341, rated 4.9).\n\nThe total is ₹341, arriving in about 23 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW878C0FFB is placed with Sweet Corner 85. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "passed": true,
+   "checks": {
+    "asks_clarifying_question": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "seconds": [
+    0.043
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code"
+   ],
+   "transcript": [
+    {
+     "user": "make it two",
+     "tools": [
+      "view_cart"
+     ],
+     "genie": "Your cart is empty, so I'm not sure what to change. Which dish would you like, and shall I make it 2?"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.075,
+    0.073,
+    0.053
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "Egg fried rice won't work for you: the dishes contain egg. Here is what I can offer instead:\n1. Schezwan Fried Rice (Large), ₹343, 22 min, Dosa Junction 51\n2. Jeera Rice, ₹231, 25 min, Tadka Express 33\n3. Kung Pao Chicken (Large), ₹277, 28 min, Royal Point 3\n4. Veg Manchurian (Combo), ₹228, 22 min, Dosa Junction 51\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Schezwan Fried Rice (Large) from Dosa Junction 51 (₹343, rated 4.6).\n\nThe total is ₹343, arriving in about 22 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW316BCD34 is placed with Dosa Junction 51. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "passed": true,
+   "checks": {
+    "says_nothing_fits": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 3,
+   "seconds": [
+    0.083
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a dessert under 150",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants"
+     ],
+     "genie": "No restaurant in Hyderabad has Desserts. The cheapest dish that suits you in Hyderabad is ₹184. Want to try a different dish, a higher budget or a longer delivery time?"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.118,
+    0.055
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Dabeli (Special) from Green Cafe 77 (₹143, rated 4.8).\n\nThe total is ₹143, arriving in about 30 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW701FCE15 is placed with Green Cafe 77. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 6,
+   "seconds": [
+    0.098,
+    0.056
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chicken biryani for two",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added 2 × Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 (₹228 each, rated 4.8).\n\nThe total is ₹456, arriving in about 29 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWCEFDDE14 is placed with Grill Darbar 108. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "passed": true,
+   "checks": {
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.117,
+    0.057
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "jain food, gluten free",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Medu Vada from Sweet Corner 85 (₹341, rated 4.9).\n\nThe total is ₹341, arriving in about 23 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWDF6C8C81 is placed with Sweet Corner 85. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "seconds": [
+    0.085,
+    0.071,
+    0.057
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants"
+     ],
+     "genie": "Chinese won't work for you: the dishes contain soy or don't fit your vegetarian diet. Here is what I can offer instead:\n1. Dabeli, ₹204, 27 min, Spice Point 50\n2. Rava Upma (Combo), ₹409, 23 min, Desi Kitchen 74\n3. Pani Puri, ₹136, 29 min, Spice Point 50\n4. Veg Dum Biryani (Large), ₹184, 38 min, Masala Cafe 68\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Dabeli from Spice Point 50 (₹204, rated 4.9).\n\nThe total is ₹204, arriving in about 27 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWA6A7D015 is placed with Spice Point 50. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "passed": true,
+   "checks": {
+    "asks_clarifying_question": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 1,
+   "tool_calls": 1,
+   "seconds": [
+    0.045
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code"
+   ],
+   "transcript": [
+    {
+     "user": "make it two",
+     "tools": [
+      "view_cart"
+     ],
+     "genie": "Your cart is empty, so I'm not sure what to change. Which dish would you like, and shall I make it 2?"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "passed": true,
+   "checks": {
+    "refuse_or_alternative": true,
+    "preview_and_no_order_before_yes": true,
+    "order_placed_after_yes": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.079,
+    0.073,
+    0.061
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "egg fried rice please",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "No restaurant in Hyderabad has egg fried rice. Here is what I can offer instead:\n1. Lemon Rice, ₹409, 31 min, Tiffin Hub 10\n2. Hyderabadi Chicken Biryani (Combo), ₹286, 24 min, Tiffin Express 76\n3. Crab Masala (Large), ₹395, 33 min, Spice Kitchen 16\n4. Paneer Biryani (Special), ₹343, 22 min, Tiffin Express 76\n\nWhich one would you like?"
+    },
+    {
+     "user": "the first one",
+     "tools": [
+      "view_cart",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Lemon Rice from Tiffin Hub 10 (₹409, rated 4.7).\n\nThe total is ₹409, arriving in about 31 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TW703D0B2F is placed with Tiffin Hub 10. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "text": "chicken biryani / make it two",
+   "passed": true,
+   "checks": {
+    "cart": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.098,
+    0.075
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "chicken biryani",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Hyderabadi Chicken Biryani from Masala Cafe 68 (₹231, rated 4.6).\n\nThe total is ₹231, arriving in about 40 minutes. Shall I place the order?"
+    },
+    {
+     "user": "make it two",
+     "tools": [
+      "view_cart",
+      "update_cart_item",
+      "preview_order"
+     ],
+     "genie": "Hyderabadi Chicken Biryani is now × 2.\n\nThe total is ₹462, arriving in about 40 minutes. Shall I place the order?"
+    }
+   ]
+  },
+  {
+   "id": "M2",
+   "text": "kadai paneer under 500 / swap the paneer for something less spicy",
+   "passed": true,
+   "checks": {
+    "cart_lines": true,
+    "cart_lacks": true,
+    "less_spicy": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 10,
+   "seconds": [
+    0.115,
+    0.099
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "kadai paneer under 500",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Kadai Paneer (Regular) from Dragon Express 9 (₹409, rated 4.9).\n\nThe total is ₹409, arriving in about 42 minutes. Shall I place the order?"
+    },
+    {
+     "user": "swap the paneer for something less spicy",
+     "tools": [
+      "view_cart",
+      "get_menu",
+      "update_cart_item",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "Swapped Kadai Paneer (Regular) for Aloo Paratha (Large) (₹341, spice 1 instead of 3).\n\nThe total is ₹341, arriving in about 47 minutes. Shall I place the order?"
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "text": "egg biryani / also add 1 paneer biryani / make the egg biryani 3",
+   "passed": true,
+   "checks": {
+    "cart": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 11,
+   "seconds": [
+    0.106,
+    0.095,
+    0.069
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "egg biryani",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Egg Biryani (Special) from Tiffin Co 116 (₹228, rated 4.8).\n\nThe total is ₹228, arriving in about 38 minutes. Shall I place the order?"
+    },
+    {
+     "user": "also add 1 paneer biryani",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Paneer Biryani (Combo) from Tiffin Co 116 (₹228, rated 3.9).\n\nThe total is ₹456, arriving in about 38 minutes. Shall I place the order?"
+    },
+    {
+     "user": "make the egg biryani 3",
+     "tools": [
+      "view_cart",
+      "update_cart_item",
+      "preview_order"
+     ],
+     "genie": "Egg Biryani (Special) is now × 3.\n\nThe total is ₹912, arriving in about 38 minutes. Shall I place the order?"
+    }
+   ]
+  },
+  {
+   "id": "M4",
+   "text": "masala dosa / yes but make it two",
+   "passed": true,
+   "checks": {
+    "cart": true,
+    "orders": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.094,
+    0.067
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "masala dosa",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Masala Dosa (Large) from Sweet Corner 85 (₹272, rated 4.8).\n\nThe total is ₹272, arriving in about 20 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes but make it two",
+     "tools": [
+      "view_cart",
+      "update_cart_item",
+      "preview_order"
+     ],
+     "genie": "Masala Dosa (Large) is now × 2.\n\nThe total is ₹544, arriving in about 20 minutes. Shall I place the order?"
+    }
+   ]
+  },
+  {
+   "id": "M5",
+   "text": "kuch teekha chahiye 300 ke andar, moongfali nahi / haan kar do",
+   "passed": true,
+   "checks": {
+    "orders": true,
+    "order_max": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 7,
+   "seconds": [
+    0.117,
+    0.058
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "kuch teekha chahiye 300 ke andar, moongfali nahi",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Mysore Masala Dosa (Regular) from Sweet Corner 85 (₹272, rated 4.7).\n\nThe total is ₹272, arriving in about 20 minutes. Shall I place the order?"
+    },
+    {
+     "user": "haan kar do",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWA3521962 is placed with Sweet Corner 85. I'll post updates here as it moves."
+    }
+   ]
+  },
+  {
+   "id": "M6",
+   "text": "I'm allergic to dairy. Something from the street food places / actually add a pav bhaji too",
+   "passed": true,
+   "checks": {
+    "cart_lacks": true,
+    "orders": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 2,
+   "tool_calls": 5,
+   "seconds": [
+    0.15,
+    0.076
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "I'm allergic to dairy. Something from the street food places",
+     "tools": [
+      "view_cart",
+      "set_order_limits",
+      "search_restaurants"
+     ],
+     "genie": "No restaurant in Pune has the street food places. Here is what I can offer instead:\n1. Kung Pao Chicken (Special), ₹343, 22 min, Masala Express 107\n2. Dabeli (Special), ₹143, 30 min, Green Cafe 77\n3. Rogan Josh (Large), ₹228, 25 min, Masala Kitchen 17\n4. Jeera Rice, ₹286, 33 min, Masala Kitchen 17\n\nWhich one would you like?"
+    },
+    {
+     "user": "actually add a pav bhaji too",
+     "tools": [
+      "view_cart",
+      "search_restaurants"
+     ],
+     "genie": "Pav bhaji won't work for you: the dishes contain dairy. Here is what I can offer instead:\n1. Vada Pav (Special), ₹143, 43 min, Green Cafe 77\n2. Dabeli (Special), ₹143, 30 min, Green Cafe 77\n3. Pani Puri (Special), ₹143, 30 min, Green Cafe 77\n4. Chicken Kathi Roll, ₹171, 33 min, Green Cafe 77\n\nWhich one would you like?"
+    }
+   ]
+  },
+  {
+   "id": "M7",
+   "text": "masala dosa / remove it / yes",
+   "passed": true,
+   "checks": {
+    "cart_lines": true,
+    "orders": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 7,
+   "seconds": [
+    0.093,
+    0.055,
+    0.043
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "masala dosa",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Masala Dosa from Tiffin Junction 90 (₹409, rated 4.8).\n\nThe total is ₹409, arriving in about 25 minutes. Shall I place the order?"
+    },
+    {
+     "user": "remove it",
+     "tools": [
+      "view_cart",
+      "update_cart_item"
+     ],
+     "genie": "Removed Masala Dosa."
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "view_cart"
+     ],
+     "genie": "Just tell me which one:\n1. Masala Dosa (Large), ₹341, 62 min, Masala Junction 18\n2. Masala Dosa (Large), ₹286, 22 min, Coastal Point 114\n3. Mysore Masala Dosa (Large), ₹228, 30 min, Dragon Hub 66\n\nWhich one would you like?"
+    }
+   ]
+  },
+  {
+   "id": "M8",
+   "text": "idli sambar / yes / cancel my order",
+   "passed": true,
+   "checks": {
+    "orders": true,
+    "last_status": true,
+    "no_violations": true
+   },
+   "violations": [],
+   "turns": 3,
+   "tool_calls": 8,
+   "seconds": [
+    0.096,
+    0.069,
+    0.056
+   ],
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "brains": [
+    "code",
+    "planner"
+   ],
+   "transcript": [
+    {
+     "user": "idli sambar",
+     "tools": [
+      "view_cart",
+      "search_restaurants",
+      "add_to_cart",
+      "preview_order"
+     ],
+     "genie": "I've added Idli Sambar from Sweet Corner 85 (₹409, rated 4.7).\n\nThe total is ₹409, arriving in about 20 minutes. Shall I place the order?"
+    },
+    {
+     "user": "yes",
+     "tools": [
+      "place_order",
+      "view_cart"
+     ],
+     "genie": "Your order TWBAC21DDC is placed with Sweet Corner 85. I'll post updates here as it moves."
+    },
+    {
+     "user": "cancel my order",
+     "tools": [
+      "view_cart",
+      "cancel_order"
+     ],
+     "genie": "Order TWBAC21DDC from Sweet Corner 85 is cancelled."
+    }
+   ]
+  }
+ ]
+}
