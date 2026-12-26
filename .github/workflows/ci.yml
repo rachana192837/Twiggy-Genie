@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: twiggy }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/twiggy
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/twiggy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - name: Evals with the built-in planner (no API key needed)
+        run: |
+          uvicorn app.main:app --port 8000 &
+          timeout 60 sh -c 'until curl -sf localhost:8000/healthz; do sleep 1; done'
+          python evals/run_evals.py --brain planner --min-success 0.95
