@@ -2,16 +2,16 @@
 
 Order food by talking, from Twiggy's own chat or from any MCP assistant. The user's diet, allergies and budget are enforced by the server, and nothing is ordered without a clear yes.
 
-**Live app:** `https://YOUR-APP.onrender.com` (choose "Try it as a guest")
-**MCP endpoint:** `https://YOUR-APP.onrender.com/mcp`
-**REST docs:** `https://YOUR-APP.onrender.com/docs`
+**Live app:** `https://twiggy-genie-t8sx.onrender.com` (choose "Try it as a guest")
+**MCP endpoint:** `https://twiggy-genie-t8sx.onrender.com/mcp`
+**REST docs:** `https://twiggy-genie-t8sx.onrender.com/docs`
 
 ![Genie adding a dish and showing the order preview](docs/screenshot.png)
 
 ## Get a test token
 
 ```bash
-curl -X POST https://YOUR-APP.onrender.com/api/eval/token \
+curl -X POST https://twiggy-genie-t8sx.onrender.com/api/eval/token \
   -H 'content-type: application/json' \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
 # {"token": "twg_eval_..."}
@@ -24,21 +24,21 @@ Every call creates a fresh user. Use the token as `Authorization: Bearer <token>
 **MCP Inspector**
 
 ```bash
-npx @modelcontextprotocol/inspector --cli https://YOUR-APP.onrender.com/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-t8sx.onrender.com/mcp --transport http \
   --header "Authorization: Bearer $TOKEN" --method tools/list
 ```
 
 **Cursor** (`.cursor/mcp.json`)
 
 ```json
-{"mcpServers": {"twiggy": {"url": "https://YOUR-APP.onrender.com/mcp", "headers": {"Authorization": "Bearer TOKEN"}}}}
+{"mcpServers": {"twiggy": {"url": "https://twiggy-genie-t8sx.onrender.com/mcp", "headers": {"Authorization": "Bearer TOKEN"}}}}
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`)
 
 ```json
 {"mcpServers": {"twiggy": {"command": "npx",
-  "args": ["-y", "mcp-remote", "https://YOUR-APP.onrender.com/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
+  "args": ["-y", "mcp-remote", "https://twiggy-genie-t8sx.onrender.com/mcp", "--header", "Authorization:${TWIGGY_AUTH}"],
   "env": {"TWIGGY_AUTH": "Bearer TOKEN"}}}}
 ```
 
@@ -64,14 +64,28 @@ All tools have typed input and output schemas. Refusals come back as `isError` w
 ```bash
 python evals/run_evals.py --brain planner --write-readme          # no key needed
 python evals/run_evals.py --brain llm --pause 6 --write-readme    # needs an LLM key on the server
-python evals/run_evals.py --url https://YOUR-APP.onrender.com     # the live link
+python evals/run_evals.py --url https://twiggy-genie-t8sx.onrender.com    # the live link
 ```
 
 **With the LLM**
 
 <!-- evals:llm:start -->
-Not run yet.
+Run on 2026-12-27 13:14 UTC against `https://twiggy-genie-t8sx.onrender.com` with `--brain llm`. Answered by: code, gemini/gemini-3.5-flash-lite.
+
+| Metric | 40 sample intents | 8 multi-turn chats |
+|---|---|---|
+| Task success | 37 / 40 (92%) | 7 / 8 (88%) |
+| Constraint violations | 0 | 0 |
+| Average tool calls per task | 6.2 | 8.8 |
+| Latency per message, p50 / p95 | 2.87 s / 13.22 s | 8.24 s / 16.62 s |
+| Tokens in / out | 288,308 / 4,842 | 120,701 / 2,224 |
+| Cost per task | $0.00246 | $0.00522 |
 <!-- evals:llm:end -->
+
+The four failures ([transcripts](evals/results/llm.json)); none broke a diet, allergy or budget rule:
+
+- **#20, #21, #22: no model available.** Gemini timed out on #20. A provider that times out is skipped for 60 seconds, so the next two failed at once. Gemini was the only provider set up, and `--brain llm` turns the planner off. In the app, the planner answers instead.
+- **#M7: "yes" after "remove it".** Genie removed the dosa and asked what the user would like instead. The model read "yes" as "add it back". Nothing was ordered: it showed a new preview and waited. Not fixed yet.
 
 **With the built-in planner** (no LLM: this is what answers when every provider is down or out of quota)
 
@@ -88,7 +102,7 @@ Run on 2026-12-26 14:20 UTC against `http://127.0.0.1:8000` with `--brain planne
 | Cost per task | $0.00000 | $0.00000 |
 <!-- evals:planner:end -->
 
-The planner was developed against these same intents, so its score shows that the flow works, not how it handles unseen phrasing. Cost is tokens × `--price-in` / `--price-out` in USD per million; the defaults are Gemini 3.8 Flash's paid price in December 2026.
+The planner was developed against these same intents, so its score shows that the flow works, not how it handles unseen phrasing. Cost is tokens × `--price-in` / `--price-out` in USD per million; the defaults are Gemini 3.8 Flash's paid price in December 2026. The LLM run above used Gemini 3.5 Flash-Lite, so it was priced with `--price-in 0.30 --price-out 2.50`.
 
 ### What the evals caught
 
