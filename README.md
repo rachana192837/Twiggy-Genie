@@ -23,6 +23,15 @@ All of these are on the live app. Choose "Try it as a guest" to use them.
 
 Group orders are not built.
 
+## Test logins
+
+| Who | How |
+|---|---|
+| Guest | "Try it as a guest": a new vegetarian, no-peanut user in Bengaluru each time |
+| Demo account | Email `demo@twiggy.example`, password `genie-demo-2026`. Shared by everyone, so its cart and orders may not be empty |
+| Your own | "Create account": any email address works, and no email is sent |
+| MCP and automated tests | `POST /api/eval/token`, below |
+
 ## Get a test token
 
 ```bash
@@ -157,21 +166,44 @@ TEST_DATABASE_URL=postgresql://localhost/twiggy_test pytest
 4. Open `/healthz/db`: it should show 3000 dishes.
 5. Free services sleep when idle. Point an uptime monitor at `/healthz` every 5 minutes to keep the link awake. It does not touch the database.
 
-## What is built
+## Feature status
 
-| Requirement | Where |
-|---|---|
-| M1 Auth and profile | `app/auth.py`, `app/profiles.py` |
-| M2 Commerce API, ETA, lifecycle | `app/catalog.py`, `app/carts.py`, `app/orders.py`, `app/schema.sql` |
-| M3 MCP server | `app/mcp_server.py` |
-| M4 Genie | `app/genie/` |
-| M5 Guardrails | `app/guardrails.py`, enforced again in `carts.py` and `orders.py` |
-| M6 Evals | `evals/` |
-| G1 Streaming with tool trace | `app/genie/routes.py`, `web/app.js` |
-| G2 Memory of past orders | `order_history` tool, "my usual" |
-| G3 Live tracking in the chat | `GET /api/orders/{id}/stream` (SSE) |
-| Bonus: voice, Hinglish, time and weather suggestions ([how to try them](#bonus-and-good-to-have-features)) | `web/app.js`, `app/genie/understand.py`, `app/suggest.py` |
+| Requirement | Status | Where |
+|---|---|---|
+| M1 Auth and profile | Done | `app/auth.py`, `app/profiles.py` |
+| M2 Commerce API, ETA, lifecycle | Done | `app/catalog.py`, `app/carts.py`, `app/orders.py`, `app/schema.sql` |
+| M3 MCP server | Done | `app/mcp_server.py` |
+| M4 Genie | Done | `app/genie/` |
+| M5 Guardrails | Done | `app/guardrails.py`, enforced again in `carts.py` and `orders.py` |
+| M6 Evals | Done: 40/40 intents, 6/8 multi-turn chats with the LLM | `evals/` |
+| G1 Streaming with tool trace | Done | `app/genie/routes.py`, `web/app.js` |
+| G2 Memory of past orders | Done | `order_history` tool, "my usual" |
+| G3 Live tracking in the chat | Done | `GET /api/orders/{id}/stream` (SSE) |
+| Bonus: voice, Hinglish, time and weather suggestions ([how to try them](#bonus-and-good-to-have-features)) | Done | `web/app.js`, `app/genie/understand.py`, `app/suggest.py` |
+| Bonus: group orders | Not built | |
 
 Voice needs a browser with speech recognition, such as Chrome or Edge. Design decisions and known limits are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-Built with the help of AI coding tools. The fonts in `web/fonts` (Baloo 2, Hind) are under the SIL Open Font License.
+## AI usage log
+
+| Tool | Used for |
+|---|---|
+| Claude (claude.ai) | Design and the first version of the code, tests, evals and docs, from the brief and the dataset |
+| Claude Code | Running and checking the app before deployment, fixing what that found, live checks, eval runs, commits and docs |
+| Gemini 3.5 Flash-Lite, Groq gpt-oss-120b | Inside the product: the models Genie calls while it runs |
+
+Most of the code was written by Claude. My contributions:
+
+- **Direction:** I chose what to build and when to test, fix and ship it.
+- **Finding bugs:** I tested the app by hand, by typing and by voice. That showed the Hindi spellings Genie did not understand and an error message that users could not make sense of.
+- **Improvements:** I pointed out that guests had no clear way back, which led to the "Sign up or log in" and "Log out" buttons, and asked for the bonus features to be listed in this README.
+- **Deployment:** I set up GitHub, Neon, Render, the API keys and the uptime monitor.
+
+Problems that came out of testing and the evals, all fixed:
+
+- Voice input spelled Hindi in ways Genie did not know ("thika", "chahie", "panipuri").
+- Genie offered dishes that do not exist after a refusal. Code now writes that question.
+- Moving from Groq to Gemini in the middle of a message always failed.
+- "Yes" after "remove it" added the dish back. The first AI-written fix was incomplete, and the second eval run caught it.
+
+The fonts in `web/fonts` (Baloo 2, Hind) are under the SIL Open Font License.
