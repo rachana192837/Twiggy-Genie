@@ -56,6 +56,8 @@ async def _handle(turn: Turn, message: str, r: Request, brain: str) -> None:
     if policy.is_yes(message) and not use_llm and state.get("options"):
         return await planner.show_options_again(turn)       # the LLM knows what it asked; the planner does not
 
+    had_items = bool(turn.cart["items"])
+
     # 2. Limits said in this message go to the server first, so no brain can forget them.
     await _store_limits(turn, r)
 
@@ -86,7 +88,7 @@ async def _handle(turn: Turn, message: str, r: Request, brain: str) -> None:
     # 5. The cart changed: always show a preview, whatever the brain said.
     if turn.items_changed:
         await _show_preview(turn)
-    state["emptied"] = r.kind == "remove" and turn.items_changed and not turn.cart["items"]
+    state["emptied"] = had_items and not turn.cart["items"]      # whichever tool emptied it
     return None
 
 

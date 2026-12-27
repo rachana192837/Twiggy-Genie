@@ -228,11 +228,12 @@ def test_tool_calls_can_move_between_providers():
     assert llm._messages_for("gemini", signed) == signed and llm._messages_for("groq", signed) == plain
 
 
-def test_yes_after_removing_the_last_dish_does_not_add_it_back(person, dish):
+@pytest.mark.parametrize("tool", ["update_cart_item", "clear_cart"])       # models use either one for "remove it"
+def test_yes_after_removing_the_last_dish_does_not_add_it_back(person, dish, tool):
     d = dish(veg_type="veg")
     p = person(diet="veg")
     p.tool("add_to_cart", dish_id=d["id"])
-    fake_llm.SCRIPT += [[("update_cart_item", {"dish_id": d["id"], "quantity": 0})], "Removed. What instead?"]
+    fake_llm.SCRIPT += [[(tool, {} if tool == "clear_cart" else {"dish_id": d["id"], "quantity": 0})], "What instead?"]
     p.say("remove it", brain="llm")
     fake_llm.SCRIPT += [[("add_to_cart", {"dish_id": d["id"]})], "Added it back."]
     assert "cart is empty" in p.say("yes", brain="llm")["reply"]
