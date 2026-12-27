@@ -44,14 +44,14 @@ def start() -> None:
     with tx() as conn:
         # If two processes start together, the second waits here instead of seeding twice.
         conn.execute("SELECT pg_advisory_xact_lock(4242)")
-        conn.execute((ROOT / "app" / "schema.sql").read_text())
+        conn.execute((ROOT / "app" / "schema.sql").read_text(encoding="utf-8"))
         if conn.execute("SELECT count(*) AS n FROM dishes").fetchone()["n"] == 0:
             _seed(conn)
 
 
 def _seed(conn) -> None:
-    restaurants = json.loads((ROOT / "data" / "restaurants.json").read_text())
-    dishes = json.loads((ROOT / "data" / "dishes.json").read_text())
+    restaurants = json.loads((ROOT / "data" / "restaurants.json").read_text(encoding="utf-8"))
+    dishes = json.loads((ROOT / "data" / "dishes.json").read_text(encoding="utf-8"))
     for r in restaurants:
         r["text_flagged"] = text_gives_instructions(r["description"])
     with conn.cursor() as cur:

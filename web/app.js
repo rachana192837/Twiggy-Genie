@@ -251,7 +251,9 @@ async function send(text) {
     }
     speak(full);
   } catch (error) {
-    add(el("p", { className: "problem", role: "alert" }, error.message || "The connection dropped. Check your cart, then try again."));
+    add(el("p", { className: "problem", role: "alert" },
+      // fetch() throws a TypeError, with a message only a developer would understand, when the server is unreachable.
+      error instanceof TypeError || !error.message ? "I can't reach Twiggy right now. Check your cart, then try again." : error.message));
   } finally {
     busy = sendButton.disabled = false;
     input.focus();

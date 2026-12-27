@@ -1,6 +1,7 @@
 """A small streaming client for any OpenAI-compatible chat API, with provider fallback."""
 import json
 import logging
+import time
 from dataclasses import dataclass, field
 
 import httpx
@@ -8,6 +9,7 @@ import httpx
 from .. import config
 
 log = logging.getLogger("genie.llm")
+_skip_until: dict[str, float] = {}      # provider name -> when to try it again after a timeout
 
 
 class LLMUnavailable(Exception):
@@ -27,6 +29,9 @@ async def chat(messages: list[dict], tools: list[dict], on_text) -> Reply:
     """Try each configured provider in turn. A provider that already streamed text is not retried."""
     problems = []
     for provider in config.LLM_PROVIDERS:
+        if time.monotonic() < _skip_until.get(provider["name"], 0):
+            problems.append(f"{provider['name']}: skipped after a recent timeout")
+            continue
         streamed = False
 
         async def forward(piece: str):
@@ -38,6 +43,9 @@ async def chat(messages: list[dict], tools: list[dict], on_text) -> Reply:
             return await _stream(provider, messages, tools, forward)
         except (httpx.HTTPError, ValueError, KeyError) as error:
             problems.append(f"{provider['name']}: {error!r}"[:300])
+            log.warning("LLM provider failed: %s", problems[-1])
+            if isinstance(error, httpx.TimeoutException):   # otherwise every step of the turn waits again
+                _skip_until[provider["name"]] = time.monotonic() + config.LLM_COOLDOWN_SECONDS
             if streamed:
                 break
     log.warning("LLM unavailable: %s", "; ".join(problems) or "no API key set")
@@ -45,7 +53,7 @@ async def chat(messages: list[dict], tools: list[dict], on_text) -> Reply:
 
 
 async def _stream(provider: dict, messages: list[dict], tools: list[dict], on_text) -> Reply:
-    body = {"model": provider["model"], "messages": messages, "stream": True,
+    body = {"model": provider["model"], "messages": _messages_for(provider["name"], messages), "stream": True,
             "stream_options": {"include_usage": True}, **provider.get("extra", {})}
     if tools:
         body["tools"] = tools
@@ -78,6 +86,29 @@ async def _stream(provider: dict, messages: list[dict], tools: list[dict], on_te
     if not reply.text and not reply.tool_calls:
         raise ValueError("empty reply")
     return reply
+
+
+def _messages_for(provider: str, messages: list[dict]) -> list[dict]:
+    """Let one provider continue a turn that another one started.
+
+    Gemini signs its tool calls in `extra_content` and rejects history without a signature, so calls made by another
+    model get Google's "skip the check" value. Groq does not know that field, so it is removed.
+    """
+    if provider not in ("gemini", "groq"):
+        return messages
+    skip = {"google": {"thought_signature": "skip_thought_signature_validator"}}
+    ready = []
+    for message in messages:
+        if calls := message.get("tool_calls"):
+            if provider == "gemini":
+                # Gemini signs only the first of several parallel calls, so one signature is enough.
+                if not any("extra_content" in call for call in calls):
+                    calls = [{**calls[0], "extra_content": skip}, *calls[1:]]
+            else:
+                calls = [{k: v for k, v in call.items() if k != "extra_content"} for call in calls]
+            message = {**message, "tool_calls": calls}
+        ready.append(message)
+    return ready
 
 
 def _merge_tool_call(calls: list[dict], part: dict) -> None:

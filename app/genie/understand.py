@@ -10,23 +10,24 @@ from .. import catalog
 
 # --- Hinglish -> English, applied before anything else --------------------------------------
 _HINGLISH = [
-    (r"\b(teekha|teekhi|tikha|tikhi|theekha|chatpata|mirchi wala)\b", "spicy"),
+    # Speech recognition spells Hindi many ways: tikha, thika, tika. "tikka" (the dish) must not match.
+    (r"\b(th?(ee|i)kh?[ai]|chatpata|mirchi wala)\b", "spicy"),
     (r"\b(meetha|mithai|meethi cheez)\b", "dessert"),
     (r"\b(halka|halki)\b", "light"),
     (r"\b(shakahari)\b", "vegetarian"),
-    (r"\b(moongfali|mungfali|moongphali|mungphali)\b", "peanut"),
+    (r"\bm(oo|u)ng ?(f|ph)al(i|ee)\b", "peanut"),
     (r"\b(doodh)\b", "dairy"), (r"\b(anda|ande)\b", "egg"), (r"\b(jhinga)\b", "prawn"),
     (r"\b(murga|murgi)\b", "chicken"),
     (r"\b(jaldi)\b", "fast"), (r"\b(sasta|saste)\b", "cheap"),
-    (r"\b(ke andar|se kam|tak)\b", " max "),
-    (r"\b(bina)\b", "without"), (r"\b(nahi|nahin|nai|mat)\b", "nahi"),
+    (r"\b(ke and[ae]r|se kam|tak)\b", " max "),
+    (r"\b(bina)\b", "without"), (r"\b(nahi|nahin|nahee|nai|mat)\b", "nahi"),
     (r"\b(hata do|hatao|nikal do)\b", "remove"), (r"\b(badal do|badlo|ki jagah)\b", "swap"),
     (r"\b(ek)\b", "1"), (r"\b(teen)\b", "3"), (r"\b(chaar|char)\b", "4"), (r"\b(paanch|panch)\b", "5"),
     # "do" is both English and Hindi for two, so it counts only next to something you can count.
     (r"\bdo (?=(plate|biryani|dosa|thali|paneer|chicken|vada|idli|log|egg|veg|mutton|masala|pav|pani|butter|dal)\b)", "2 "), (r"\bdo (?=kar\b)", "2 "),
     (r"\b(aur)\b", "add"), (r"\b(kahan|kaha) (hai|pahuncha)\b", "where is"),
-    (r"\b(chahiye|mangwa do|mangao|mangwao|khilao|bhej do|dedo|de do|la do)\b", "want"),
-    (r"\b(kuch)\b", "something"), (r"\b(accha|achha|badhiya)\b", "nice"), (r"\b(mujhe|mere liye)\b", ""),
+    (r"\b(cha+h?i?y?e|mangwa do|mangao|mangwao|khilao|bhej do|dedo|de do|la do)\b", "want"),
+    (r"\b(kuchh?)\b", "something"), (r"\b(accha|achha|badhiya)\b", "nice"), (r"\b(mujhe|muje|mujhko|mere liye)\b", ""),
 ]
 _NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
             "ten": 10, "dozen": 12, "couple": 2}

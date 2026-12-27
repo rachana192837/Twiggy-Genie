@@ -13,6 +13,7 @@ class Turn:
         self.user, self.tools, self.state, self.history, self.emit = user, tools, state, history, emit
         self.cart: dict | None = None
         self.items_changed = False
+        self.blocked: ToolFailed | None = None      # the refusal behind state["offer"]
         self.text = ""
         self.brain = "code"             # who handled it: code, planner or the model's name
         self.calls = 0
@@ -54,6 +55,8 @@ class Turn:
 
     def _offer_way_out(self, name: str, arguments: dict, error: ToolFailed) -> None:
         """Two refusals can be lifted by the user (never by the model): remember what a plain "yes" would do."""
+        if error.code in ("OTHER_RESTAURANT", "OVER_LIMIT"):
+            self.blocked = error
         if error.code == "OTHER_RESTAURANT":
             self.state["offer"] = [[name, {**arguments, "replace_cart": True}]]
         elif error.code == "OVER_LIMIT":

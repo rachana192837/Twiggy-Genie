@@ -46,6 +46,14 @@ def base_name(name: str) -> str:
     return re.sub(r"\s*\((Regular|Large|Special|Combo)\)$", "", name)
 
 
+def _split_joined(word: str) -> list[str]:
+    """Two known words written as one, or [] if the word is not that."""
+    if word in vocabulary():
+        return []
+    pairs = ([word[:i], word[i:]] for i in range(3, len(word) - 2))
+    return next((pair for pair in pairs if all(half in vocabulary() for half in pair)), [])
+
+
 def words_of(text: str) -> list[str]:
     """Lower-case, singular, spelling-corrected words: 'Panner Biriyanis' -> ['paneer', 'biryani']."""
     words = []
@@ -53,6 +61,9 @@ def words_of(text: str) -> list[str]:
         if raw in _FILLER:
             continue
         word = _stem(_SYNONYMS.get(raw, raw))
+        if joined := _split_joined(word):               # "panipuri" -> "pani", "puri"
+            words += joined
+            continue
         if not word.isdigit() and word not in vocabulary() and len(word) > 3:
             close = difflib.get_close_matches(word, vocabulary(), n=1, cutoff=0.8)
             word = close[0] if close else word

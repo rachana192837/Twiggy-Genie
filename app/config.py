@@ -43,18 +43,18 @@ LLM_PROVIDERS = [
             "model": os.getenv("LLM_MODEL", ""),
         },
         {
-            "name": "gemini",
-            "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-            "api_key": os.getenv("GEMINI_API_KEY", ""),
-            "model": os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
-            "extra": {"reasoning_effort": "low"},       # picking a dish needs little thinking; replies come faster
-        },
-        {
             "name": "groq",
             "base_url": "https://api.groq.com/openai/v1",
             "api_key": os.getenv("GROQ_API_KEY", ""),
             "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
             "extra": {"reasoning_effort": "low"},
+        },
+        {
+            "name": "gemini",
+            "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+            "api_key": os.getenv("GEMINI_API_KEY", ""),
+            "model": os.getenv("GEMINI_MODEL", "gemini-3.8-flash"),
+            "extra": {"reasoning_effort": "low"},       # picking a dish needs little thinking; replies come faster
         },
         {
             "name": "openrouter",
@@ -64,5 +64,6 @@ LLM_PROVIDERS = [
         },
     ) if p["api_key"] and p["base_url"] and p["model"]
 ]
-LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "25"))
+LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "10"))
+LLM_COOLDOWN_SECONDS = 60        # after a timeout, skip that provider for this long
 LLM_MAX_STEPS = 8                # tool-calling rounds per message

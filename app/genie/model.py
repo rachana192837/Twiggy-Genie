@@ -4,7 +4,7 @@ from datetime import datetime
 
 from .. import config
 from ..suggest import IST
-from . import llm
+from . import llm, planner
 from .mcp_client import ToolFailed
 from .turn import Turn
 from .understand import Request
@@ -93,6 +93,9 @@ async def run(turn: Turn, r: Request, message: str) -> None:
             offered = _remember_options(turn, name, result) or offered
             messages.append({"role": "tool", "tool_call_id": call["id"],
                              "content": json.dumps(result, ensure_ascii=False, separators=(",", ":"))})
+        if turn.state.get("offer") and turn.cart["items"] and not turn.items_changed:
+            # "Yes" will now do exactly what the offer says, so code asks the question, not the model.
+            return await planner.explain(turn, turn.blocked)
     if turn.items_changed and not offered:
         turn.state["options"] = []
 

@@ -46,8 +46,14 @@ async def bad_input(_: Request, error: RequestValidationError):
     return JSONResponse({"error": "BAD_INPUT", "message": f"{field}: {first['msg']}"}, status_code=422)
 
 
-@app.get("/healthz")
+@app.api_route("/healthz", methods=["GET", "HEAD"], include_in_schema=False)
 def health():
+    """For uptime monitors. It leaves the database alone, so a serverless one can go idle between visits."""
+    return {"ok": True}
+
+
+@app.get("/healthz/db")
+def database_health():
     return {"ok": True, "dishes": db.one("SELECT count(*) AS n FROM dishes")["n"]}
 
 

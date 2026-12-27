@@ -1,7 +1,11 @@
 """Genie: understanding, asking versus acting, consent, multi-turn edits, and the LLM loop."""
+import asyncio
+
+import httpx
 import pytest
 
 import fake_llm
+from app.genie import llm
 from app.genie.policy import accepts_offer, is_no, is_yes
 from app.genie.understand import understand
 
@@ -30,6 +34,10 @@ def test_no_and_offers():
     ("order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
      {"spice": "hot", "max_total": 300, "max_eta": 30, "avoid": ["peanut"], "diet_rule": "veg", "quantity": None}),
     ("kuch teekha chahiye 300 ke andar, moongfali nahi", {"spice": "hot", "max_total": 300, "avoid": ["peanut"]}),
+    ("Tika chahie 300 ke andar", {"spice": "hot", "max_total": 300, "query": ""}),       # as voice input spells it
+    ("Kuchh thika Chahe 300 ke andar", {"spice": "hot", "max_total": 300, "query": ""}),
+    ("paneer tikka", {"spice": None}),
+    ("panipuri", {"known_food": True}),
     ("do biryani mangwa do", {"quantity": 2, "query": "biryani"}),
     ("mujhe do egg biryani chahiye", {"quantity": 2, "query": "egg biryani"}),
     ("order 10 paneer biryanis for the office", {"quantity": 10, "query": "paneer biryanis"}),
@@ -43,6 +51,23 @@ def test_no_and_offers():
 def test_understand(text, expected):
     found = understand(text)
     assert {k: getattr(found, k) for k in expected} == expected
+
+
+def test_slow_provider_is_skipped_for_a_while(monkeypatch):
+    calls = []
+
+    async def stream(provider, *_):
+        calls.append(provider["name"])
+        if provider["name"] == "slow":
+            raise httpx.ReadTimeout("too slow")
+        return llm.Reply(text="hi")
+
+    monkeypatch.setattr(llm, "_stream", stream)
+    monkeypatch.setattr(llm, "_skip_until", {})
+    monkeypatch.setattr(llm.config, "LLM_PROVIDERS", [{"name": "slow"}, {"name": "good"}])
+    for _ in range(2):
+        assert asyncio.run(llm.chat([], [], None)).text == "hi"
+    assert calls == ["slow", "good", "good"]
 
 
 # --- ask or act ----------------------------------------------------------------------------------
@@ -181,6 +206,26 @@ def test_yes_to_a_question_from_the_model_goes_to_the_model(person, dish):
     p.say("veg biryani", brain="llm")
     fake_llm.SCRIPT += [[("add_to_cart", {"dish_id": dish(veg_type="veg")["id"]})], "Added."]
     assert p.say("yes", brain="llm")["preview"] and p.orders() == []
+
+
+def test_code_words_the_question_that_yes_will_answer(person, dish):
+    """The model once offered made-up dishes here, while "yes" raised the limit."""
+    d = dish(veg_type="veg")
+    p = person(diet="veg")
+    p.tool("add_to_cart", dish_id=d["id"])
+    p.tool("set_order_limits", max_total=d["price"])
+    fake_llm.SCRIPT += [[("update_cart_item", {"dish_id": d["id"], "quantity": 2})], "How about a Masala Idli?"]
+    reply = p.say("make it two", brain="llm")["reply"]
+    assert "Shall I raise it to" in reply and "Masala Idli" not in reply
+    p.say("yes", brain="llm")
+    assert p.tool("view_cart")["items"][0]["quantity"] == 2
+
+
+def test_tool_calls_can_move_between_providers():
+    plain = [{"role": "assistant", "content": None, "tool_calls": [{"id": "a"}, {"id": "b"}]}]
+    signed = llm._messages_for("gemini", plain)
+    assert "extra_content" in signed[0]["tool_calls"][0] and "extra_content" not in plain[0]["tool_calls"][0]
+    assert llm._messages_for("gemini", signed) == signed and llm._messages_for("groq", signed) == plain
 
 
 def test_llm_outage_falls_back_to_the_planner(person):
