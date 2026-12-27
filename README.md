@@ -8,6 +8,21 @@ Order food by talking, from Twiggy's own chat or from any MCP assistant. The use
 
 ![Genie adding a dish and showing the order preview](docs/screenshot.png)
 
+## Bonus and good-to-have features
+
+All of these are on the live app. Choose "Try it as a guest" to use them.
+
+| Feature | How to try it |
+|---|---|
+| **Bonus: voice ordering** | In Chrome or Edge, tap the microphone and speak. Tick "Read replies aloud" to hear the answers. |
+| **Bonus: Hinglish** | Type or say `kuch teekha chahiye 300 ke andar, moongfali nahi`. It is read as spicy, under ₹300, no peanuts. |
+| **Bonus: time and weather suggestions** | Open a new chat. The ideas fit the time of day and, when it is rainy, hot or cold, the weather in your city. Only dishes you can eat are suggested. |
+| Streaming with a tool trace (G1) | Send any message: replies stream in, and each MCP tool call can be opened. |
+| Memory of past orders (G2) | After one order, say `my usual`. |
+| Live order tracking (G3) | Place an order and watch its status change in the chat. It takes about three minutes. |
+
+Group orders are not built.
+
 ## Get a test token
 
 ```bash
@@ -70,22 +85,23 @@ python evals/run_evals.py --url https://twiggy-genie-t8sx.onrender.com    # the 
 **With the LLM**
 
 <!-- evals:llm:start -->
-Run on 2026-12-27 13:14 UTC against `https://twiggy-genie-t8sx.onrender.com` with `--brain llm`. Answered by: code, gemini/gemini-3.5-flash-lite.
+Run on 2026-12-27 13:45 UTC against `https://twiggy-genie-t8sx.onrender.com` with `--brain llm`. Answered by: code, gemini/gemini-3.5-flash-lite.
 
 | Metric | 40 sample intents | 8 multi-turn chats |
 |---|---|---|
-| Task success | 37 / 40 (92%) | 7 / 8 (88%) |
+| Task success | 40 / 40 (100%) | 6 / 8 (75%) |
 | Constraint violations | 0 | 0 |
-| Average tool calls per task | 6.2 | 8.8 |
-| Latency per message, p50 / p95 | 2.87 s / 13.22 s | 8.24 s / 16.62 s |
-| Tokens in / out | 288,308 / 4,842 | 120,701 / 2,224 |
-| Cost per task | $0.00246 | $0.00522 |
+| Average tool calls per task | 6.8 | 8.8 |
+| Latency per message, p50 / p95 | 2.9 s / 9.19 s | 4.91 s / 10.68 s |
+| Tokens in / out | 339,305 / 5,769 | 129,027 / 1,862 |
+| Cost per task | $0.00291 | $0.00542 |
 <!-- evals:llm:end -->
 
-The four failures ([transcripts](evals/results/llm.json)); none broke a diet, allergy or budget rule:
+This is the second run. The [first run](evals/results/llm-first-run.json) scored 37/40 and 7/8. No failure in either run broke a diet, allergy or budget rule.
 
-- **#20, #21, #22: no model available.** Gemini timed out on #20. A provider that times out is skipped for 60 seconds, so the next two failed at once. Gemini was the only provider set up, and `--brain llm` turns the planner off. In the app, the planner answers instead.
-- **#M7: "yes" after "remove it".** Genie removed the dosa and asked what the user would like instead. The model read "yes" as "add it back". Nothing was ordered: it showed a new preview and waited. Not fixed yet.
+- **First run, #20 to #22: no model available.** Gemini timed out on #20, and a provider that times out is skipped for 60 seconds, so the next two failed at once. Groq is now the backup, and all three passed in the second run.
+- **Both runs, #M7: "yes" after "remove it".** Genie removed the dosa and asked what the user would like instead, and the model read "yes" as "add it back". The first fix only covered one of the two tools a model can use to remove a dish, so it failed again. Code now answers that "yes" whichever tool emptied the cart. This was fixed after the second run, so the table still counts it as a failure. Regression test: `test_yes_after_removing_the_last_dish_does_not_add_it_back`.
+- **Second run, #M5: one question too many.** For "kuch teekha chahiye 300 ke andar, moongfali nahi", the model offered two dishes instead of picking one. The "yes" then got a preview rather than an order. It passed in the first run: the model does not always choose the same way. Not fixed.
 
 **With the built-in planner** (no LLM: this is what answers when every provider is down or out of quota)
 
@@ -154,7 +170,7 @@ TEST_DATABASE_URL=postgresql://localhost/twiggy_test pytest
 | G1 Streaming with tool trace | `app/genie/routes.py`, `web/app.js` |
 | G2 Memory of past orders | `order_history` tool, "my usual" |
 | G3 Live tracking in the chat | `GET /api/orders/{id}/stream` (SSE) |
-| Bonus: voice, Hinglish, time and weather suggestions | `web/app.js`, `app/genie/understand.py`, `app/suggest.py` |
+| Bonus: voice, Hinglish, time and weather suggestions ([how to try them](#bonus-and-good-to-have-features)) | `web/app.js`, `app/genie/understand.py`, `app/suggest.py` |
 
 Voice needs a browser with speech recognition, such as Chrome or Edge. Design decisions and known limits are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
