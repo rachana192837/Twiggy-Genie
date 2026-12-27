@@ -19,8 +19,8 @@ import httpx
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
-DISHES = {d["id"]: d for d in json.loads((DATA / "dishes.json").read_text())}
-RESTAURANTS = {r["id"]: r for r in json.loads((DATA / "restaurants.json").read_text())}
+DISHES = {d["id"]: d for d in json.loads((DATA / "dishes.json").read_text(encoding="utf-8"))}
+RESTAURANTS = {r["id"]: r for r in json.loads((DATA / "restaurants.json").read_text(encoding="utf-8"))}
 PRICE_IN, PRICE_OUT = 0.75, 3.75        # USD per 1M tokens; overridden by --price-in / --price-out
 
 
@@ -239,24 +239,24 @@ def main():
     args = p.parse_args()
     args.url = args.url.rstrip("/")
 
-    intents = json.loads((DATA / "intents.json").read_text())[:args.limit]
+    intents = json.loads((DATA / "intents.json").read_text(encoding="utf-8"))[:args.limit]
     sample = evaluate(intents, run_intent, args)
-    multi = evaluate(json.loads((HERE / "multiturn.json").read_text()), run_multiturn, args)
+    multi = evaluate(json.loads((HERE / "multiturn.json").read_text(encoding="utf-8")), run_multiturn, args)
     report = {"when": f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC", "url": args.url, "brain": args.brain,
               "sample": summarise(sample, args), "multiturn": summarise(multi, args)}
     table = markdown(report)
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / f"{args.brain}.json").write_text(
-        json.dumps({**report, "rows": sample + multi}, indent=1, ensure_ascii=False))
+        json.dumps({**report, "rows": sample + multi}, indent=1, ensure_ascii=False), encoding="utf-8")
     print("\n" + table)
     if args.write_readme:
         readme = HERE.parent / "README.md"
         start, end = f"<!-- evals:{args.brain}:start -->", f"<!-- evals:{args.brain}:end -->"
-        text = readme.read_text()
+        text = readme.read_text(encoding="utf-8")
         if start not in text:
             raise SystemExit(f"README.md has no results block for --brain {args.brain}")
         before, after = text.split(start)[0], text.split(end)[1]
-        readme.write_text(f"{before}{start}\n{table}\n{end}{after}")
+        readme.write_text(f"{before}{start}\n{table}\n{end}{after}", encoding="utf-8")
         print("\nREADME.md updated.")
     rows = sample + multi
     if sum(r["passed"] for r in rows) / len(rows) < args.min_success or any(r["violations"] for r in rows) and args.min_success:
