@@ -228,6 +228,17 @@ def test_tool_calls_can_move_between_providers():
     assert llm._messages_for("gemini", signed) == signed and llm._messages_for("groq", signed) == plain
 
 
+def test_yes_after_removing_the_last_dish_does_not_add_it_back(person, dish):
+    d = dish(veg_type="veg")
+    p = person(diet="veg")
+    p.tool("add_to_cart", dish_id=d["id"])
+    fake_llm.SCRIPT += [[("update_cart_item", {"dish_id": d["id"], "quantity": 0})], "Removed. What instead?"]
+    p.say("remove it", brain="llm")
+    fake_llm.SCRIPT += [[("add_to_cart", {"dish_id": d["id"]})], "Added it back."]
+    assert "cart is empty" in p.say("yes", brain="llm")["reply"]
+    assert p.tool("view_cart")["items"] == [] and p.orders() == []
+
+
 def test_llm_outage_falls_back_to_the_planner(person):
     fake_llm.SCRIPT += [429]
     reply = person(diet="veg").say("masala dosa", brain="auto")

@@ -36,6 +36,7 @@ async def _handle(turn: Turn, message: str, r: Request, brain: str) -> None:
     state = turn.state
     pending, offer = state.pop("pending", None), state.pop("offer", None)
     just_asked = state.pop("asked", False)
+    just_emptied = state.pop("emptied", False)
 
     # 1. Consent is decided by code. Any message that is not a plain yes drops the waiting order.
     if pending and policy.is_yes(message, pending["total"]):
@@ -46,6 +47,9 @@ async def _handle(turn: Turn, message: str, r: Request, brain: str) -> None:
         # With a preview on screen, "cancel" means the preview, not an order placed earlier.
         return await turn.sentence("Okay, nothing has been ordered. What would you like to do instead?")
     await turn.load_cart()
+    if just_emptied and policy.is_yes(message) and not turn.cart["items"]:
+        # The user took out the last dish. A bare "yes" must not be read as "add it back".
+        return await turn.sentence("Your cart is empty, so there is nothing to order yet. What would you like to eat?")
     use_llm = brain == "llm" or (brain == "auto" and bool(config.LLM_PROVIDERS))
     if turn.cart["items"] and (r.kind == "checkout" or policy.is_yes(message) and not use_llm):
         return await _show_preview(turn)
@@ -82,6 +86,7 @@ async def _handle(turn: Turn, message: str, r: Request, brain: str) -> None:
     # 5. The cart changed: always show a preview, whatever the brain said.
     if turn.items_changed:
         await _show_preview(turn)
+    state["emptied"] = r.kind == "remove" and turn.items_changed and not turn.cart["items"]
     return None
 
 

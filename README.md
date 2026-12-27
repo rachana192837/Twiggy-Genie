@@ -137,7 +137,7 @@ TEST_DATABASE_URL=postgresql://localhost/twiggy_test pytest
 
 1. Push this repo to GitHub.
 2. Create a free Postgres database on Neon, in the Singapore region, and copy its connection string.
-3. On Render: **New > Blueprint**, pick the repo, and paste the string as `DATABASE_URL` plus a `GROQ_API_KEY` and/or `GEMINI_API_KEY`. Groq is tried first.
+3. On Render: **New > Blueprint**, pick the repo, and paste the string as `DATABASE_URL` plus a `GROQ_API_KEY` and/or `GEMINI_API_KEY`. Gemini is tried first and Groq is the backup.
 4. Open `/healthz/db`: it should show 3000 dishes.
 5. Free services sleep when idle. Point an uptime monitor at `/healthz` every 5 minutes to keep the link awake. It does not touch the database.
 
