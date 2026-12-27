@@ -151,6 +151,12 @@ function readProfile(form) {
   };
 }
 
+/** End this session (a guest's too) and go back to the welcome screen. */
+async function leave() {
+  await api("/auth/logout", { method: "POST" });
+  location.reload();
+}
+
 // --- the main screen -----------------------------------------------------------------------------------
 async function showApp() {
   cards.clear();
@@ -164,7 +170,8 @@ async function showApp() {
     el("header", { className: "top" }, wordmark(), el("nav", {},
       el("button", { className: "link", onclick: newChat }, "New chat"),
       el("button", { className: "link", onclick: showConnect }, "Connect an assistant"),
-      el("button", { className: "link", onclick: showProfile }, "Profile"))),
+      el("button", { className: "link", onclick: showProfile }, "Profile"),
+      el("button", { className: "link", onclick: leave }, me.email ? "Log out" : "Sign up or log in"))),
     el("section", { className: "talk" }, log, el("div", { className: "composer" },
       el("form", { onsubmit: (e) => { e.preventDefault(); send(input.value); } }, input, mic || el("span"), sendButton),
       el("div", { className: "under" }, el("span", {}, "Genie never orders without your yes."),
@@ -363,7 +370,7 @@ function showProfile() {
     } catch (error) { problem.textContent = error.message; }
   } }, el("h2", {}, "Your profile"), el("div", { className: "fields" }, profileFields(me)), problem,
     el("div", { className: "actions" }, el("button", { className: "primary" }, "Save profile"), closeButton(),
-      el("button", { className: "link", type: "button", onclick: async () => { await api("/auth/logout", { method: "POST" }); location.reload(); } }, "Log out"))));
+      el("button", { className: "link", type: "button", onclick: leave }, "Log out"))));
   dialog.showModal();
 }
 
